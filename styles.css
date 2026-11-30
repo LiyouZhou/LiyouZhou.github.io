@@ -312,6 +312,12 @@ img {
   align-items: start;
 }
 
+.entry-media {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
 .entry-thumb {
   background-color: var(--surface);
   border: 1px solid var(--border);
@@ -327,6 +333,24 @@ img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+.entry-video {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+  background-color: #111827;
+}
+
+.entry-video iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
 }
 
 .entry-thumb--contain {
@@ -612,7 +636,8 @@ img {
     gap: 14px;
   }
 
-  .entry-thumb {
+  .entry-thumb,
+  .entry-media {
     max-width: 340px;
   }
 
@@ -628,7 +653,8 @@ img {
 @media print {
   .site-header,
   .bibtex-details,
-  .highlight-video {
+  .highlight-video,
+  .entry-video {
     display: none;
   }
 
