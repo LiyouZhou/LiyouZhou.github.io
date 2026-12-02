@@ -132,14 +132,22 @@
             </div>
           </div>
           <div class="highlight-video">
-            <iframe
-              src="https://www.youtube.com/embed/NOoaTKbPCG8?start=225"
-              title="ManipulationNet: Peg-in-Hole Assembly by PhantomOps (starting at 3:45)"
-              loading="lazy"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              referrerpolicy="strict-origin-when-cross-origin"
-              allowfullscreen>
-            </iframe>
+            <button
+              type="button"
+              class="yt-poster"
+              data-youtube-id="NOoaTKbPCG8"
+              data-start="225"
+              data-video-title="ManipulationNet: Peg-in-Hole Assembly by PhantomOps (starting at 3:45)"
+              aria-label="Play ManipulationNet Peg-in-Hole benchmark video starting at 3:45">
+              <img
+                src="https://i.ytimg.com/vi/NOoaTKbPCG8/maxresdefault.jpg"
+                alt="ManipulationNet Peg-in-Hole Assembly benchmark video preview"
+                width="1280"
+                height="720">
+              <span class="yt-play-btn" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="8 5 19 12 8 19 8 5"/></svg>
+              </span>
+            </button>
           </div>
         </div>
       </div>
@@ -157,14 +165,21 @@
                 <img src="assets/images/warmt.jpg" alt="WARM-T whole-arm teleoperation pipeline and robot demonstrations" width="1200" height="903">
               </div>
               <div class="entry-video">
-                <iframe
-                  src="https://www.youtube.com/embed/SSM7DM2-s4Y"
-                  title="WARM-T: Whole Arm Teleoperation for Robot Manipulation and Learning"
-                  loading="lazy"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  referrerpolicy="strict-origin-when-cross-origin"
-                  allowfullscreen>
-                </iframe>
+                <button
+                  type="button"
+                  class="yt-poster"
+                  data-youtube-id="SSM7DM2-s4Y"
+                  data-video-title="WARM-T: Whole Arm Teleoperation for Robot Manipulation and Learning"
+                  aria-label="Play WARM-T explainer video">
+                  <img
+                    src="https://i.ytimg.com/vi/SSM7DM2-s4Y/maxresdefault.jpg"
+                    alt="WARM-T paper explainer video preview"
+                    width="1280"
+                    height="720">
+                  <span class="yt-play-btn" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="8 5 19 12 8 19 8 5"/></svg>
+                  </span>
+                </button>
               </div>
             </div>
             <div class="entry-body">
@@ -487,5 +502,21 @@
       <p>Hosted on GitHub Pages · Cambridge, UK</p>
     </div>
   </footer>
+  <script>
+    document.querySelectorAll(".yt-poster").forEach(function (poster) {
+      poster.addEventListener("click", function () {
+        var id = poster.getAttribute("data-youtube-id");
+        var start = poster.getAttribute("data-start");
+        var params = "autoplay=1&rel=0" + (start ? "&start=" + encodeURIComponent(start) : "");
+        var iframe = document.createElement("iframe");
+        iframe.src = "https://www.youtube.com/embed/" + id + "?" + params;
+        iframe.title = poster.getAttribute("data-video-title") || "YouTube video";
+        iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+        iframe.referrerPolicy = "strict-origin-when-cross-origin";
+        iframe.allowFullscreen = true;
+        poster.replaceWith(iframe);
+      });
+    });
+  </script>
 </body>
 </html>
